@@ -43,7 +43,7 @@ Clone the platform repo (or download as zip or w/e). In ESPlorer, click on Uploa
 At this point, the nodemcu module could work with its own power supply, disconnected from your computer.
 
 ### Configure wifi to your liking
-Connect to the ESP hotspot, point your browser to 192.168.111.1, follow wifi configuration. Setup the SSIDs, passwords, etc. If you want the ESP to connect to your router, look at the Station sections. Submit.
+Connect to the ESP hotspot (SSID is ESP-somenumber, password is theballismine by default), point your browser to 192.168.111.1, follow wifi configuration. Setup the SSIDs, passwords, etc. If you want the ESP to connect to your router, look at the Station sections. Submit.
 
 ### Upload some files remotely
 the platform has a tftp client on board, which lets you upload/download files to the on-board file system. At this time I'm using [this](https://sourceforge.net/projects/tftputil/) client for development, but you can use any that supports tftp.
