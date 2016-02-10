@@ -1,10 +1,10 @@
 # NodeMCU Platform
-So you got a nodemcuy dev kit and want to play with lua. The module probably comes with the AT firmware pre-installed, so you have to start by flashing the [nodemcu firmware](https://github.com/nodemcu/nodemcu-firmware). To get the firmware, you have to build it from the dev branch, since the master branch (and associated pre-built fw image) is currently outdated. You can do that in the [nodemcu build service](http://nodemcu-build.com/).
+So you got a nodemcu dev kit and want to play with lua. The module probably comes with the AT firmware pre-installed, so you have to start by flashing the [nodemcu firmware](https://github.com/nodemcu/nodemcu-firmware). To get the firmware, you have to build it from the dev branch, since the master branch (and associated pre-built fw image) is currently outdated. You can do that in the [nodemcu build service](http://nodemcu-build.com/).
 Then, you probably want to learn what you can do with lua. Check out the examples subdir in the firmware repo to get started.
 But after that comes the serious development of your own application. And that's where NodeMCU platform comes in.
 
 # Step by Step guide
-## Build Esplorer from sources
+## Build ESPlorer from sources
 This is not really required, but the multifile upload capability that is missing from the latest pre-built jar makes life easier. Check out [these instructions](https://github.com/devyte/nodemcu-platform/wiki/How-to-build-ESPlorer-from-sources) to get this done.
 
 ## Build the nodemcu firmware
@@ -16,7 +16,7 @@ If you intend to connect some peripheral to the module, like an SPI LCD or whate
 
 Leave SSL and debug off for your first development steps, you can always come back and rebuild later once you know what you're doing.
 
-You'll get an email with 2 links: an integer and a float. Unless you want to do some floating point match calcs on board (something which I don't recommend at all, considering the very limited hw capabilities), you should use the integer.
+You'll get an email with 2 links: an integer and a float. Unless you want to do some floating point math calcs on board (something which I don't recommend at all, considering the very limited hw capabilities), you should use the integer.
 
 ## Flash the image
 1. Get the flasher tool
@@ -34,14 +34,16 @@ You can either get it from sources [here](https://github.com/nodemcu/nodemcu-fla
 ## NodeMCU first light
 Start up ESPlorer, select the COM port (same one used for flasing), make sure speed is set to 9600bps.
 Click RTS (turns green), click it again, and the nodemcu should restart. You should see some garbage (coming from the low level rom at 74880 bps), and then an intro message from the build service. At the end you should see an error message saying init.lua not found.
+Now do a file format. If you forget this, you'll end up with instability issues.
+either type file.format() in the ESPlorer console, or click on the file format button in the Commands tab.
 
 ## The Platform
 ### Get the platform on the module
-Clone the platform repo (or download as zip or w/e). In ESPlorer, click on Upload, and select all files in the root of the repo (expecte maybe the readme). ESPlorer should start uploading the files one by one. Once done, click on upload again, and go to the http subdir of the repo. Select all files there and upload. Once done, click on RTS (turns green), click again to reboot the module. On startup you see some messages in ESPlorer about compiling all the luas, creating default configs, starting up the wifi, etc.
+Clone the platform repo (or download as zip or w/e). In ESPlorer, click on Upload, and select all files in the root of the repo (except maybe the readme). ESPlorer should start uploading the files one by one. Once done, click on upload again, and go to the http subdir of the repo. Select all files there and upload. Once done, click on RTS (turns green), click again to reboot the module. On startup you see some messages in ESPlorer about compiling all the luas, creating default configs, starting up the wifi, etc.
 At this point, the nodemcu module could work with its own power supply, disconnected from your computer.
 
 ### Configure wifi to your liking
-Connect to the ESP hotspot, point your borwser to 192.168.111.1, follow wifi configuration. Setup the SSIDs, passwords, etc. If you want the ESP to connect to your router, look at the Station sections. Submit.
+Connect to the ESP hotspot, point your browser to 192.168.111.1, follow wifi configuration. Setup the SSIDs, passwords, etc. If you want the ESP to connect to your router, look at the Station sections. Submit.
 
 ### Upload some files remotely
 the platform has a tftp client on board, which lets you upload/download files to the on-board file system. At this time I'm using [this](https://sourceforge.net/projects/tftputil/) client for development, but you can use any that supports tftp.
