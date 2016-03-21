@@ -18,6 +18,8 @@ Leave SSL and debug off for your first development steps, you can always come ba
 
 You'll get an email with 2 links: an integer and a float. Unless you want to do some floating point math calcs on board (something which I don't recommend at all, considering the very limited hw capabilities), you should use the integer.
 
+For further details, [read the docs]( http://nodemcu.readthedocs.org/en/dev/en/build/)!
+
 ## Flash the image
 1. Get the flasher tool
 You can either get it from sources [here](https://github.com/nodemcu/nodemcu-flasher), or get it prebuilt from [the blob](https://github.com/nodemcu/nodemcu-flasher/blob/master/Win64/Release/ESP8266Flasher.exe?raw=true). Alternatives (which I haven't tried):
